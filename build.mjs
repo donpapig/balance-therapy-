@@ -20,7 +20,8 @@ const ig=icon('<rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" 
 const services=['massage','hijama','lift','heat','abdominal']
 const reels={
  hijama:{code:'DfSlqThDTRd',file:'hijama.mp4',cover:'moon.webp',duration:'0:54'},
- lift:{code:'Dfu6UKlm0Y_',file:'lifting.mp4',cover:'5-0.webp',duration:'0:44'}
+ lift:{code:'Dfu6UKlm0Y_',file:'lifting.mp4',cover:'5-0.webp',duration:'0:44'},
+ abdominal:{code:'DfK3Py_FLnm',file:'abdominal.mp4',cover:'red-dress.jpg',duration:'1:05'}
 }
 const posts=[['cups','Dg8NdEpnAIS',1,6],['treatments','Dgx27qtFGo_',3,1],['chin','DhJFmlSjiwF',0,4],['hijama','Dgx2tp2FDO5',4,1],['location','Dgx3gRIFEhb',2,1]]
 mkdirSync('dist',{recursive:true})
@@ -41,7 +42,7 @@ for(const l of langs) for(const page of pages){
  const t={...copy(l),...pageCopy(l)},url=origin+route(l,page),variants=alternates(page)
  const link=p=>route(l,p)
  const home=page==='home'
- const title=home?t.title:t[page]+' | Balance Therapy Marrakech'
+ const title=home?t.title:(page==='contact'?t.book:t[page])+' | Balance Therapy Marrakech'
  const description=({home:t.description,about:t.meet,treatments:t.description,gallery:t.galleryDesc,faq:t.faqDesc,contact:t.contactDesc})[page]
  const nav=pages.map(p=>`<a href="${link(p)}" ${p===page?'aria-current="page"':''}>${p==='gallery'?t.shortGallery:t[p]}</a>`).join('')
  const whatsapp=service=>'https://wa.me/212711264151?text='+encodeURIComponent(t.request+(service?' ('+service+')':''))
@@ -60,7 +61,7 @@ for(const l of langs) for(const page of pages){
   return `<button type="button" class="watch ${mode}" aria-label="${title}" aria-haspopup="dialog" data-code="${reel.code}" data-count="1" data-video="/assets/${reel.file}" data-poster="/assets/${reel.cover}"><span class="round">${icon('<path d="M8 5v14l11-7z" fill="currentColor"/>')}</span>${mode==='film'?t[k]:t.watch}${mode==='standard'?'':`<bdi>${reel.duration}</bdi>`}</button>`
  }
  const head=`<header>
-<div class="leftnav"><button class="menu" aria-haspopup="dialog" aria-controls="navigation"><span></span>${t.menu}</button><a href="${link('treatments')}">${t.treatments}</a><a href="${link('faq')}">${l==='ar'?t.faq:'FAQ'}</a></div>
+<div class="leftnav"><button class="menu" aria-haspopup="dialog" aria-controls="navigation"><span></span>${t.menu}</button><a href="${link('treatments')}">${t.treatments}</a>${home?`<a href="#studio">${t.location}</a>`:''}<a href="${link('faq')}">${l==='ar'?t.faq:'FAQ'}</a></div>
 <a href="${path(l)}" class="emblem" aria-label="Balance Therapy">${mark}</a>
 <div class="utilities"><details id="language"><summary dir="ltr">${l.toUpperCase()} ${icon('<path d="m5 9 7 7 7-7"/>')}</summary><div>${languages}</div></details>
 <a class="whatsapp pill" dir="ltr" href="${whatsapp()}" aria-label="WhatsApp">${wa}<span>WhatsApp</span></a></div>
@@ -108,7 +109,29 @@ ${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><su
  <div class="service-links">${services.map((k,i)=>`<a href="${link('treatments')}#${k}"><small>0${i+1}</small>${t[k]}${up}</a>`).join('')}</div>${callout('treatments',t.discover)}</section>`
  const inside=`<div class="interior">${head}</div><nav class="page-nav">${nav}</nav>`
  const feature=`<section class="feature block"><div>${sectionTitle}<p>${t.galleryDesc}</p><div class="films">${Object.keys(reels).map(k=>watch(k,'film')).join('')}</div></div><div class="cover">${watch('hijama')}<img alt="${t.hijama}" src="/assets/moon.webp"></div></section>`
- const body=({home:hero+about+overview+faq,about,treatments,gallery:feature+gallery,faq,contact:contact.replace('<h2>','<h1>').replace('</h2>','</h1>')})[page]
+ const [portfolioTitle,photoLabel,reviewTitle,reviewText,writeReview,listing,routeLabel]={
+  fr:['Les soins en images','photos','Votre avis sur Tripadvisor','Vous avez visité le studio ? Racontez votre accueil et le déroulement de votre séance.','Écrire un avis','Voir la fiche','Itinéraire'],
+  en:['Treatments in focus','photos','Your visit on Tripadvisor','Have you visited the studio? Share what the welcome and your treatment were like.','Write a review','View listing','Directions'],
+  ar:['جلساتنا بالصور والفيديو','صور','رأيكم على Tripadvisor','هل زرتم المركز؟ شاركونا تجربتكم من لحظة الاستقبال حتى نهاية الجلسة.','اكتبوا تقييماً','صفحة المركز','الاتجاهات'],
+  es:['Tratamientos en imágenes','fotos','Tu visita en Tripadvisor','¿Has visitado el centro? Cuéntanos cómo te recibieron y cómo fue tu sesión.','Escribir una opinión','Ver la ficha','Cómo llegar']
+ }[l]
+ const portfolio=`<section id="portfolio" class="portfolio block">
+ <div class="eyebrow">${star} Balance Therapy</div>
+ <div class="row"><h2>${portfolioTitle}</h2>${callout('gallery',t.shortGallery)}</div>
+ <div class="reel-grid">${Object.entries(reels).map(([k,r])=>`<article>
+ <div class="reel-image"><img loading="lazy" src="/assets/${r.cover}" alt="">${watch(k,'poster')}</div>
+ <a href="${link('treatments')}#${k}">${t[k]}${up}</a></article>`).join('')}</div>
+ <div class="albums">${posts.filter(p=>p[3]>1).map(([key,code,n,count])=>`<button class="post album" data-code="${code}" data-id="${n}" data-count="${count}" aria-haspopup="dialog"><img loading="lazy" src="/assets/${n}-0.webp" alt="${t[key]}"><span>${t[key]}<small>${count} ${photoLabel}</small></span>${up}</button>`).join('')}</div>
+ </section>`
+ const review=`<section class="feedback block" id="reviews"><div><a class="eyebrow" href="${trip}">Tripadvisor ${up}</a><h2>${reviewTitle}</h2><p>${reviewText}</p></div>
+ <div><a class="pill" href="https://www.tripadvisor.com/UserReviewEdit-g293734-d34307295-Balance_Therapy_Marrakech-Marrakech_Marrakech_Safi.html">${writeReview} ${up}</a><a class="textlink" href="${trip}">${listing} ${up}</a></div></section>`
+ const studio=`<section id="studio" class="studio block">
+ <div><div class="eyebrow">${star} ${t.city}</div><h2>${t.location}</h2>
+ <h3>${t.address}</h3><p>${tel}</p>
+ <dl><dt>${t.hours}</dt><dd dir="ltr">09:00 – 20:30</dd><dt>${t.thursday}</dt><dd dir="ltr">09:00 – 20:00</dd></dl>
+ <a class="pill" href="https://www.google.com/maps/dir/?api=1&amp;destination=31.6335906%2C-8.0098431">${routeLabel} ${up}</a></div>
+ <div class="map-frame"><iframe title="${t.location} · Balance Therapy Marrakech" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.openstreetmap.org/export/embed.html?bbox=-8.015%2C31.6306%2C-8.0047%2C31.6366&amp;layer=mapnik&amp;marker=31.6335906%2C-8.0098431"></iframe><a class="textlink" href="${map}">${t.map} ${up}</a></div></section>`
+ const body=({home:hero+about+portfolio+overview+review+faq+studio,about,treatments,gallery:feature+gallery,faq,contact:contact.replace('<h2>','<h1>').replace('</h2>','</h1>')})[page]
  const banner=`<section class="visit"><div class="eyebrow">${t.city}</div><h2>${t.address}</h2>${callout('contact',t.contact)}</section>`
  const html=`<!doctype html>
 <html lang="${l}" dir="${l==='ar'?'rtl':'ltr'}">
@@ -124,17 +147,35 @@ ${variants.map(v=>`<link rel="alternate" hreflang="${v.lang}" href="${v.url}">`)
 <script type="application/ld+json">${JSON.stringify(schema)}</script>${page==="contact"?'<link rel="stylesheet" href="/booking.css"><script defer src="/booking.js"></script>':""}<script defer src="/app.js"></script>${home?'<script defer src="/motion.js"></script>':''}</head>
 <body id="top" class="${home?'landing welcome':'inner'}">
 ${!home?inside:''}
-<main>${body}${page!=='contact'?banner:''}</main>
+<main>${body}${!home&&page!=='contact'?banner:''}</main>
 <nav class="end-nav">${nav}</nav>
 <footer>${mark}<span dir="ltr">© Balance Therapy Marrakech</span><a href="${instagram}">Instagram ${up}</a><a href="${trip}">Tripadvisor ${up}</a><a class="round" href="#top" aria-label="${t.home}">${arrow}</a></footer>
-<dialog id="navigation" aria-label="${t.menu}">${close}${mark}<nav>${nav}</nav><div class="langs">${languages}</div>${cta}</dialog>
+<dialog id="navigation" aria-label="${t.menu}">${close}${mark}<nav>${nav}${home?`<a href="#studio">${t.location}</a>`:""}</nav><div class="langs">${languages}</div>${cta}</dialog>
 <dialog id="lightbox" aria-label="${t.photos}">${close}<div class="view"></div><div class="viewer-controls" dir="ltr"><a class="textlink" target="_blank" rel="noopener">Instagram ${up}</a><span></span>${arrows}</div></dialog>
 </body></html>`
  mkdirSync('dist'+link(page),{recursive:true})
  writeFileSync('dist'+link(page)+'index.html',html)
+ if(home&&l==='fr'){
+  const samples=[
+   ['Massage bien-être','Après une journée à pied dans la médina, j’avais surtout envie de souffler. La praticienne a pris le temps de me demander quelle pression me convenait.'],
+   ['Hijama','Pour ma première séance, j’avais beaucoup de questions. On m’a montré les ventouses et expliqué chaque geste avant de commencer.'],
+   ['Lifting colombien','J’ai apprécié les explications sur la sensation d’aspiration. On a commencé doucement et ajusté l’intensité ensemble.'],
+   ['Accueil à Guéliz','J’ai réservé sur WhatsApp. Les indications pour rejoindre la résidence étaient précises et j’ai trouvé le studio facilement.']
+  ]
+  const preview=`<section class="block examples" id="examples"><div class="eyebrow">Maquette · Avis fictifs</div><h2>Vos expériences</h2>
+  <p>Ces quatre textes illustrent la mise en page. Ils sont fictifs et ne proviennent pas de Tripadvisor.</p>
+  <div>${samples.map(([topic,quote])=>`<article><small>Exemple fictif · ${topic}</small><blockquote>« ${quote} »</blockquote></article>`).join('')}</div></section>`
+  mkdirSync('dist/preview/reviews',{recursive:true})
+  writeFileSync('dist/preview/reviews/index.html',html.replace(review,preview+review)
+   .replace(/<meta name="robots"[^>]*>/,'<meta name="robots" content="noindex,nofollow">')
+   .replace(/<title>.*?<\/title>/,'<title>Maquette des avis fictifs | Balance Therapy</title>'))
+ }
  sitemap.push(`<url><loc>${url}</loc>${variants.map(v=>`<xhtml:link rel="alternate" hreflang="${v.lang}" href="${v.url}"/>`).join('')}</url>`)
 }
 mkdirSync('dist/crm',{recursive:true})
 cpSync('crm.html','dist/crm/index.html')
 writeFileSync('dist/robots.txt','User-agent: *\n'+(live?'Allow: /\nDisallow: /crm/\nSitemap: '+origin+'/sitemap.xml\n':'Disallow: /\n'))
 writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${sitemap.join('')}</urlset>`)
+
+import {checkSEO} from './scripts/check-seo.mjs'
+checkSEO(origin,live,langs.flatMap(l=>pages.map(p=>origin+route(l,p))))
