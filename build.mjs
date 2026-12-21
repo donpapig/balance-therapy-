@@ -80,7 +80,7 @@ ${cta}
  <a href="#intro" class="explore">${t.scroll}${arrow}</a>${watch("hijama")}</div></section>`
  const sectionTitle=`<div class="intro"><div class="eyebrow">${star} Balance Therapy</div><h1>${t[page]}</h1></div>`
  const callout=(target,label)=>`<a class="textlink" href="${link(target)}">${label} ${up}</a>`
- const about=`<section class="bio block" id="intro"><div class="arch"><img loading="lazy" src="/assets/studio-41.85.webp" alt="${t.about}">${watch("lift")}</div><div>
+ const about=`<section class="bio block" id="intro"><div class="arch"><img loading="lazy" src="/assets/booking-portrait.webp" alt="${t.about}">${watch("lift")}</div><div>
  ${home?`<div class="eyebrow">${star} Balance Therapy</div><h2>${t.about}</h2>`:sectionTitle}
  <p>${t.meet}</p>${home?callout('about',t.first):`<h3>${t.first}</h3><p>${t.before}</p><p>${t.during}</p>${callout('treatments',t.discover)}`}</div></section>`
  const treatments=`<section class="services block" id="treatments"><div class="arch"><img alt="${t.abdominal}" src="/assets/ta.webp"></div>

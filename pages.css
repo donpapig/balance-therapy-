@@ -33,7 +33,7 @@
 .bio,.feature,.questions{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw}
 .inner .block{padding-block:6vw}
 .bio .arch{position:relative}
-.bio .arch img{object-position:center 53%;transform:scale(1.18)}
+.bio .arch img{object-position:center 62%;transform:scale(1.32)}
 .bio .arch .watch{position:absolute;bottom:5%;left:7%;color:white;text-shadow:0 1px 6px #000}
 .bio h3{font-size:clamp(32px,3vw,56px);margin-top:36px}
 .questions{align-items:start;grid-template-columns:4fr 6fr}
