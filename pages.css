@@ -7,12 +7,16 @@
 .cups{width:72%;background:url(/assets/1-0.webp) 0 100%/100% auto no-repeat;bottom:-10%;mask-image:linear-gradient(transparent 49%,#000 75%);opacity:.68;filter:sepia(.22) saturate(.8)}
 .glow{background:linear-gradient(116deg,#2b160f80 6%,transparent 14%,#ffb76935 24%,transparent 30%,#23110922 33%,transparent 43%);filter:blur(18px)}
 .portrait{left:auto;width:max(54%,54svh);max-width:69%;mask-image:linear-gradient(90deg,transparent 0%,#000 31%);overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;filter:sepia(.15) saturate(.87)}
+.portrait{container-type:size}
+.still{position:absolute;left:50%;top:52%;translate:-50% -52%;width:max(100%,56.25cqh);aspect-ratio:9/16;filter:sepia(.15) saturate(.87)}
+.still img{width:100%;height:100%}
+/* Fade the subtitles in the original reel into a soft background below the portrait. */
+.still:after{content:'';position:absolute;inset:0;background:url(/assets/studio-smile.webp) center/cover;filter:blur(1.2cqw) brightness(.91);mask-image:linear-gradient(transparent 56.8%,#000 61%,#000 66%,transparent 76%)}
 .backdrop:after{background:linear-gradient(180deg,#200e0977,transparent 29%,transparent 62%,#1e0e09aa 100%),linear-gradient(90deg,#24100636 0%,#37180b66 41%,transparent 68%)}
 @media(prefers-reduced-motion:no-preference){
 .glow{animation:shine 14s ease-in-out alternate infinite}
-.portrait img{animation:drift 16s ease-in-out alternate infinite}
-.hero.paused .glow,.hero.paused img{animation-play-state:paused}
+.still{animation:drift 16s ease-in-out alternate infinite}
+.hero.paused .glow,.hero.paused .still{animation-play-state:paused}
 }
 @keyframes shine{from{translate:-14% 0}to{translate:17% 0}}
 .center{position:absolute;left:4%;width:55%;top:50%;transform:translateY(-50%)}
@@ -70,7 +74,7 @@
  .center .city{font-size:10px}.center p{margin:6px auto 18px}
  .center .book{min-height:49px}
  .portrait{width:100%;max-width:100%;height:100%;mask-image:linear-gradient(#000 47%,transparent 85%)}
- .portrait img{position:absolute;height:max(100%,161vw);top:calc(32% - max(45%,72vw));object-position:50% 45%}
+ .still{top:32%;translate:-50% -45%}
  .cups{width:100%;bottom:-8%;opacity:.68}
  .backdrop:after{background:linear-gradient(180deg,#190d0ba1 0%,transparent 24%,transparent 36%,#25120777 48%,#301708ab 66%,#250f0492)}
  .controls{bottom:22px}.controls .watch{flex-direction:row-reverse}

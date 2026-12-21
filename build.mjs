@@ -36,7 +36,7 @@ for(const l of langs) for(const page of pages){
  const description=({home:t.description,about:t.meet,treatments:t.description,gallery:t.galleryDesc,faq:t.faqDesc,contact:t.contactDesc})[page]
  const nav=pages.map(p=>`<a href="${link(p)}" ${p===page?'aria-current="page"':''}>${p==='gallery'?t.shortGallery:t[p]}</a>`).join('')
  const whatsapp=service=>'https://wa.me/212711264151?text='+encodeURIComponent(t.request+(service?' ('+service+')':''))
- const structured={"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","@id":origin+"/#studio",name:"Balance Therapy Marrakech",url:origin+path(l),description:t.description,telephone:"+212711264151",image:origin+"/assets/studio-16.95.webp",sameAs:[instagram,trip],hasMap:map,address:{"@type":"PostalAddress",streetAddress:"Résidence Elite, Guéliz",addressLocality:"Marrakech",addressCountry:"MA",postalCode:"40000"},geo:{"@type":"GeoCoordinates",latitude:31.6335906,longitude:-8.0098431},openingHours:["Mo,Tu,We,Fr,Sa,Su 09:00-20:30","Th 09:00-20:00"],hasOfferCatalog:{"@type":"OfferCatalog",name:t.treatments,itemListElement:services.map(k=>({"@type":"Offer",itemOffered:{"@type":"Service",name:t[k]}}))}}
+ const structured={"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","@id":origin+"/#studio",name:"Balance Therapy Marrakech",url:origin+path(l),description:t.description,telephone:"+212711264151",image:origin+"/assets/studio-smile.webp",sameAs:[instagram,trip],hasMap:map,address:{"@type":"PostalAddress",streetAddress:"Résidence Elite, Guéliz",addressLocality:"Marrakech",addressCountry:"MA",postalCode:"40000"},geo:{"@type":"GeoCoordinates",latitude:31.6335906,longitude:-8.0098431},openingHours:["Mo,Tu,We,Fr,Sa,Su 09:00-20:30","Th 09:00-20:00"],hasOfferCatalog:{"@type":"OfferCatalog",name:t.treatments,itemListElement:services.map(k=>({"@type":"Offer",itemOffered:{"@type":"Service",name:t[k]}}))}}
  const close=`<button class="round close" aria-label="${t.close}">${cross}</button>`
  const arrows=`<button class="round prev" aria-label="${t.prev}">${arrow}</button><button class="round next" aria-label="${t.next}">${arrow}</button>`
  const languages=langs.map(c=>`<a href="${route(c,page)}" lang="${c}" hreflang="${c}" ${l===c?'aria-current="page"':''}>${copy(c).lang}</a>`).join('')
@@ -53,7 +53,7 @@ for(const l of langs) for(const page of pages){
 </header>
 `
  const hero=`<section class="hero" id="home"><div class="intro-mark" aria-hidden="true">${mark}<span dir="ltr">Balance <i>Therapy</i></span></div>
- <div class="backdrop" aria-hidden="true"><div class="cups"></div><div class="glow"></div><div class="portrait"><img src="/assets/studio-16.95.webp" alt="" fetchpriority="high"></div></div>
+ <div class="backdrop" aria-hidden="true"><div class="cups"></div><div class="glow"></div><div class="portrait"><div class="still"><img src="/assets/studio-smile.webp" alt="" fetchpriority="high"></div></div></div>
  ${head}
  <div class="center">
 <div class="eyebrow city">${t.city}</div>
@@ -102,7 +102,7 @@ ${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><su
 <title>${title}</title><meta name="description" content="${description}"><meta name="robots" content="${live?'index,follow,max-image-preview:large':'noindex,nofollow'}">
 <link rel="canonical" href="${url}">
 ${variants.map(v=>`<link rel="alternate" hreflang="${v.lang}" href="${v.url}">`).join('\n')}
-<meta property="og:locale" content="${locale[l]}"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/assets/studio-16.95.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="${locale[l]}"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/assets/studio-smile.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mark.svg">
 <link rel="preload" href="/assets/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/italic.woff2" as="font" type="font/woff2" crossorigin>
