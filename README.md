@@ -15,18 +15,21 @@ Open http://localhost:3000. Rebuild after editing. Production on Vercel uses the
 
 ## Make changes
 
-- Edit the four language columns together in copy.mjs. The order is French, Arabic, English, Spanish.
+- Edit the four language columns together in copy.mjs, pages.mjs and booking.mjs. The order is French, Arabic, English, Spanish.
 - Edit build.mjs for the phone, map, routes, treatment order, images and structured data. Update the displayed hours and JSON-LD together.
 - The gallery is curated. Add media to assets and update the posts array. Check publication rights and client consent before uploading. Social links open the original profiles and posts.
-- The hero uses illustrative photography from [Pexels](https://www.pexels.com/photo/3998011/), [Pexels](https://www.pexels.com/photo/3997995/) and [Unsplash](https://images.unsplash.com/photo-1515377905703-c4788e51af15). The treatment image comes from the studio's Tripadvisor listing. The gallery and line mark are based on [Balance Therapy's public Instagram](https://www.instagram.com/hijama_massage_marrakech/). Font licenses are in assets.
+- The brand introduction and homepage portrait use stills from [the studio’s lifting video](https://www.instagram.com/reel/Dfu6UKlm0Y_/). The cups, line mark and gallery come from the studio’s Instagram. The treatment illustration comes from the studio’s Tripadvisor listing. Font licenses are in assets.
+- Each language has a homepage plus about, treatments, gallery, FAQ and contact pages. The intro replays when returning to the homepage. It honors reduced motion.
 
-## Contact requests
+## Manage requests
 
-The WhatsApp buttons start a conversation. The separate form saves a request for follow-up. It does not confirm appointments or send marketing messages.
+The three-step questionnaire saves the treatment, time preference, phone, optional email and consent. WhatsApp then opens a draft addressed to the studio. The visitor must send it. The separate callback form accepts either email or phone. Neither automatically reserves a slot.
 
-In Supabase Table Editor, select the **balance_therapy** schema and **signups** table. Only authorized project administrators should handle contact records. Check regularly, respond directly and remove resolved requests according to the studio’s retention policy. Never export contact records into Git.
+Open /crm/ for the French staff interface. The demo uses fictional data and no login. It neither reads nor changes live requests. Verified staff can search, filter, set reminders, track appointments and open a localized reply in WhatsApp. The sender must confirm each message. There is no Make scenario or automatic WhatsApp sender.
 
-The SQL migration in db/signup.sql has already been applied. The browser uses a publishable key and an insert-only RPC. The database validates consent and contact format and deduplicates identical submissions for 24 hours. The public API has no table read policy. The submission limit is 60 new records per 10 minutes across the site. For higher traffic add per-client abuse controls. Keep any service-role or secret keys out of client code.
+To grant access, first verify the staff member’s email and create their Supabase Auth account using the project’s normal email verification flow. As the project administrator, add the verified Auth user UUID to balance_therapy.staff through the Table Editor. Remove the row to revoke access. Never share project administration access with staff just to give them CRM access.
+
+The two migrations in db/ have already been applied in order, signup.sql then crm.sql. Anonymous requests can only submit via the booking and contact functions. The CRM function checks the signed-in user against the private staff list on each call. No staff were added at launch. Keep keys with elevated permissions out of Git. Do not record medical details. Remove resolved requests according to the studio’s retention policy.
 
 ## Check a release
 
