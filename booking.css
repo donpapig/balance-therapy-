@@ -1,0 +1,87 @@
+.reservation{display:grid;grid-template-columns:37% 1fr;max-width:1250px;margin:clamp(28px,4vw,65px) auto;width:92%;background:#fffdf8;border-radius:24px;overflow:hidden;box-shadow:0 18px 72px #5932160d}
+.reservation aside{position:relative;background:linear-gradient(0deg,#261309ee 0%,#3a1c0d77 36%,transparent 66%),url(/assets/studio-smile.webp) center 43%/cover;min-height:550px;color:var(--ivory)}
+.reservation aside div{position:absolute;inset:auto 0 0;text-align:center;padding:24px 0 15%;background:linear-gradient(transparent,#34190985 27%,#341909aa);backdrop-filter:blur(7px);mask-image:linear-gradient(transparent,#000 24%)}
+.reservation aside .mark{margin:45px auto 12px;width:65px}
+.reservation aside span{font:clamp(35px,3.6vw,56px) var(--serif);letter-spacing:-.05em}
+.reservation aside small{display:block;font:13px DM,Arabic;letter-spacing:.03em;margin-top:8px}
+#booking{min-width:0;background:transparent;padding:clamp(28px,4vw,62px);scroll-margin:16px;align-self:center}
+.journey,.journey button,.dateline,.custom-date,.wizard-nav,.back,.pick{display:flex;align-items:center}
+.journey{gap:10px;margin:0 0 35px}
+.journey button{font-size:14px;gap:8px;color:#745343;flex:1;white-space:nowrap}
+.journey button:disabled{opacity:1;color:#806e60}
+.journey button:last-child{flex:0}
+.journey button:not(:last-child):after{content:'';height:1px;flex:1;background:#e1d2c4;margin-inline-start:5px}
+.journey button[aria-current=step]{font-weight:500;color:#482715}
+.journey b{display:grid;place-items:center;border-radius:50%;font:500 13px DM;width:28px;height:28px;background:#f3eadf}
+.journey [aria-current=step] b{background:#693b25;color:white}
+#booking legend{font-size:clamp(36px,3.4vw,53px);padding:0 0 8px}
+#booking legend:lang(ar){font-size:clamp(26px,2.3vw,40px)}
+#booking .sub{font-size:15px;color:#735e50;line-height:1.55;margin:0 0 24px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick{position:relative;text-align:start;gap:16px;padding:18px 15px;min-height:98px;border:1px solid #e0d5c7;border-radius:15px;transition:background .2s,border-color .2s}
+.pick svg{width:37px;color:#a2653e;flex:none}
+.pick span{font-size:16px;font-weight:500}
+.pick small{display:block;font:13px DM,Arabic;color:#745d4a;margin-top:6px}
+.pick[aria-pressed=true]{background:#fbefdf;border-color:#96542e;box-shadow:inset 0 0 0 1px #96542e}
+.pick[aria-pressed=true]:after{content:'✓';position:absolute;inset-inline-end:8px;top:6px;color:#8f4826;font-size:13px}
+@media(hover:hover){.pick:enabled:hover,.dates button:hover{border-color:#ac7854;background:#f9eddb}}
+.wizard-nav{margin-top:25px;justify-content:space-between}
+.back{gap:10px;color:#694932;padding:12px 0;font-size:15px}
+#booking .pill{margin:0;padding-inline:26px;min-height:50px;font-size:15px;gap:20px}
+#booking .forward{margin-inline-start:auto}
+#booking .forward:lang(ar) svg{transform:rotate(180deg)}
+#booking .pill:disabled{opacity:1;background:#e7ddd1;color:#796856;cursor:default}
+#booking .pill[type=submit]{margin-top:16px;width:100%;background:#275846}
+#booking .pill[type=submit]:hover{background:#1b4636}
+#booking .result p{margin-bottom:22px}
+#booking .recap{font:500 15px/1.6 DM,Arabic;background:#f7eee1;border-radius:10px;padding:13px 17px;margin:10px 0 18px}
+#booking .hint{font-size:13px;line-height:1.5;color:#745d4a}
+#booking strong{font-size:15px;font-weight:500}
+.dateline,.custom-date{justify-content:space-between;margin:14px 0}
+.reset-date{font-size:13px;border:1px solid #b69376;padding:7px 12px;border-radius:30px}
+.reset-date[aria-pressed=true],.dates [aria-pressed=true]{background:#70402b;color:white;border-color:transparent}
+.dates{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.dates button{display:grid;gap:3px;padding:9px 0;border:1px solid #ddcebd;border-radius:12px;font-size:13px;place-items:center;line-height:1.4}
+.dates b{font-size:23px;font-weight:500}
+#booking .custom-date input{background:#fffaf4;border:1px solid #ddcebd;border-radius:10px;max-width:65%;padding:8px;width:auto;min-height:42px}
+.periods{margin-top:12px}
+.periods .pick{min-height:74px;padding-block:12px}
+#booking .check{font-size:13px}
+#booking fieldset:not([hidden]){animation:enter .28s ease-out}
+@keyframes enter{from{opacity:.35;transform:translateY(5px)}}
+@media(max-width:1050px){.reservation{grid-template-columns:30% 1fr}.pick{padding:14px 12px;gap:10px}.pick svg{width:31px}.pick span{font-size:15px}.journey button{font-size:13px}.reservation aside span{display:block;font-size:38px;line-height:.95}.reservation aside i{display:block}}
+@media(max-width:850px){.reservation{display:block;width:min(95%,650px);border-radius:18px}.reservation aside{display:none}}
+@media(max-width:540px){
+ .reservation{width:100%;margin:0;border-radius:0}
+ #booking{padding:26px 5vw 32px;scroll-margin:0}
+ .journey{gap:5px;margin-bottom:28px}
+ .journey button{font-size:clamp(10px,3vw,13px);gap:5px}
+ .journey b{width:21px;height:21px;font-size:11px}
+ .journey button:not(:last-child):after{margin:0}
+ #booking legend{font-size:clamp(32px,8.5vw,40px)}
+ #booking .sub{font-size:14px;margin-bottom:18px}
+ .choices{gap:9px}
+ .pick{min-height:108px;flex-direction:column;text-align:center;padding:12px 5px;gap:8px;justify-content:center}
+ .pick span{font-size:14px;line-height:1.25}
+ .pick small{font-size:11px;margin-top:4px}
+ .pick svg{width:32px}
+ .dates{gap:4px}
+ .dates button{font-size:11px;min-width:0}.dates b{font-size:19px}
+ #booking .pill{padding-inline:17px;gap:10px;font-size:14px}
+ .wizard-nav{margin-top:15px}
+ .forward{width:100%}
+ .back:not([hidden])+.forward{width:60%}
+ .periods .pick{min-height:96px}
+}
+
+#booking .custom-date input{width:175px;min-width:0;font-size:15px}
+.custom-date{justify-content:flex-start;gap:8px}
+.custom-date svg{flex:none;color:#925526}
+.custom-date input{margin-inline-start:auto}
+@media(max-width:540px){
+ #booking{scroll-margin-top:0}
+ .journey{margin-bottom:20px}
+ .periods .pick{min-height:83px}
+ .custom-date{margin-block:10px}
+ #booking .custom-date input{width:54%}
+}

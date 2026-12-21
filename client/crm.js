@@ -36,7 +36,7 @@ function render(){
   find('.stamp').textContent=new Date(r.consented_at).toLocaleDateString('fr-FR',{timeZone:'Africa/Casablanca'})
   find('.stage').textContent=stages[r.stage];find('.stage').dataset.stage=r.stage
   find('.treatment').textContent=service
-  find('.info p').textContent=[r.email,r.phone,times[r.preferred_time],r.locale.toUpperCase(),r.follow_up?'Relance · '+r.follow_up:''].filter(Boolean).join('\n')
+  find('.info p').textContent=[r.email,r.phone,r.preferred_date ? "Date souhaitée · "+r.preferred_date : "",times[r.preferred_time],r.locale.toUpperCase(),r.follow_up?'Relance · '+r.follow_up:''].filter(Boolean).join('\n')
   function action(label,url){
    const a=document.createElement('a');a.textContent=label
    a.href=url;a.rel='noreferrer';a.target='_blank'

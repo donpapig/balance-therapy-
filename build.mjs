@@ -24,6 +24,9 @@ cpSync('assets','dist/assets',{recursive:true})
 for(const f of ['style.css','pages.css','crm.css'])cpSync(f,'dist/'+f)
 
 cpSync('client/website.js','dist/app.js')
+cpSync('client/booking.js','dist/booking.js')
+cpSync('booking.css','dist/booking.css')
+cpSync('client/motion.js','dist/motion.js')
 cpSync('client/crm.js','dist/crm.js')
 import {pageCopy} from './pages.mjs'
 const pages=['home','about','treatments','gallery','faq','contact']
@@ -42,7 +45,7 @@ for(const l of langs) for(const page of pages){
  const close=`<button class="round close" aria-label="${t.close}">${cross}</button>`
  const arrows=`<button class="round prev" aria-label="${t.prev}">${arrow}</button><button class="round next" aria-label="${t.next}">${arrow}</button>`
  const languages=langs.map(c=>`<a href="${route(c,page)}" lang="${c}" hreflang="${c}" ${l===c?'aria-current="page"':''}>${copy(c).lang}</a>`).join('')
- const cta=`<a class="pill book" href="${link("contact")}#booking">${t.book} ${up}</a>`
+ const cta=`<a class="pill book" href="${link("contact")}${page==="contact"?"#booking":""}">${t.book} ${up}</a>`
 
  const questions=Array.from({length:8},(_,i)=>({q:t['q'+(i+1)],a:t['a'+(i+1)]}))
  const schema=[structured,{'@context':'https://schema.org','@type':page==='faq'?'FAQPage':page==='contact'?'ContactPage':page==='about'?'AboutPage':'WebPage',name:title,url,inLanguage:l,description,...(page==='faq'?{mainEntity:questions.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}:{})}]
@@ -78,9 +81,9 @@ ${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><su
  const gallery=`<section class="gallery block" id="gallery"><div class="eyebrow">${star}${t.photos}</div><div class="row"><h2>Instagram</h2><a class="textlink" href="${instagram}">${ig} @hijama_massage_marrakech ${up}</a></div>
 <div class="grid">${posts.map(([key,code,n,count])=>`<button class="post" data-code="${code}" data-id="${n}" data-count="${count}"><img src="/assets/${n}-0.webp" alt="${t[key]}" loading="lazy">${n===5?'<b>▶</b>':count>1?'<b>'+icon('<rect x="3" y="6" width="15" height="15" rx="3"/><path d="M7 3h11q3 0 3 3v11"/>')+'</b>':''}</button>`).join('')}</div></section>
 `
- const contact=`<section class="contact block" id="contact">
+ const contact=`<section class="reservation"><aside><div>${mark}<span dir="ltr">Balance <i>Therapy</i></span><small>${t.address}</small></div></aside>${booking({t,l,services,arrow,wa,tel})}</section><section class="contact block" id="contact">
 <div class="place"><div class="eyebrow">${star}${t.location}</div><h2>${t.city}</h2><p>${t.address}<br>${tel}</p><p>${t.hours} &nbsp; <bdi>09:00 – 20:30</bdi><br>${t.thursday} &nbsp; <bdi>09:00 – 20:00</bdi></p><a href="${map}" class="textlink">${t.map} ${up}</a>${cta}</div>
-<div class="booking-column">${booking({t,l,services,arrow,wa,tel})}<details class="callback"><summary>${t.info} &nbsp; +</summary>
+<div class="booking-column"><details class="callback" open><summary>${t.info} &nbsp; +</summary>
 <form id="callback" method="post" data-ok="${t.ok}" data-fail="${t.fail}" data-invalid="${t.invalid}">
 <h3>${t.info}</h3><p>${t.ask}</p>
 <label>${t.email}<input name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" placeholder="name@example.com"></label>
@@ -109,7 +112,7 @@ ${variants.map(v=>`<link rel="alternate" hreflang="${v.lang}" href="${v.url}">`)
 <link rel="preload" href="/assets/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pages.css">
-<script type="application/ld+json">${JSON.stringify(schema)}</script><script defer src="/app.js"></script></head>
+<script type="application/ld+json">${JSON.stringify(schema)}</script>${page==="contact"?'<link rel="stylesheet" href="/booking.css"><script defer src="/booking.js"></script>':""}<script defer src="/app.js"></script>${home?'<script defer src="/motion.js"></script>':''}</head>
 <body id="top" class="${home?'landing welcome':'inner'}">
 ${!home?inside:''}
 <main>${body}${page!=='contact'?banner:''}</main>

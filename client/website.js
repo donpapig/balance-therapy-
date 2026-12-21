@@ -103,63 +103,6 @@ if(form)form.onsubmit=async e=>{
 }
 
 
-const booking=$('#booking')
-if(booking){
- const steps=[...booking.querySelectorAll("fieldset")], number=booking.elements.number
- const back=booking.querySelector('.back'),result=booking.querySelector('.result')
- const go=booking.querySelector('[type=submit]')
- let choice,period,stage=0
- function step(n,focus=true){
-  stage=n
-  steps.forEach((f,i)=>{f.hidden=i!==n;f.disabled=f.hidden})
-  result.hidden=n!==3
-  back.style.visibility=n===0?'hidden':'visible'
-  booking.querySelector('.progress span').textContent='0'+Math.min(n+1,3)+' / 03'
-  if(n===2)booking.querySelector('.recap').textContent=choice.textContent+' · '+period.textContent
-  if(focus){
-   if(n<3)steps[n].querySelector('legend').focus({preventScroll:true})
-   booking.scrollIntoView({block:'start'})
-  }
- }
- const options=[...booking.querySelectorAll('[data-choice]')]
- options.forEach(btn=>btn.onclick=()=>{choice=btn;step(1)})
- booking.querySelectorAll('[data-period]').forEach(btn=>btn.onclick=()=>{period=btn;step(2)})
- back.onclick=()=>step(stage-1)
- choice=options.find(o=>o.dataset.choice===new URLSearchParams(location.search).get('service'))
- step(choice?1:0,false)
- number.oninput=()=>number.setCustomValidity('')
- booking.onsubmit=async e=>{
-  e.preventDefault()
-  if(stage!==2||go.disabled||booking.elements.company.value)return
-  let phone=number.value.replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/[\s().-]/g,'').replace(/^00/,'+')
-  if(/^0[5-7]\d{8}$/.test(phone))phone='+212'+phone.slice(1)
-  if(/^212[5-7]\d{8}$/.test(phone))phone='+'+phone
-  if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-   number.setCustomValidity(number.closest('label').textContent);number.reportValidity();return
-  }
-  const data={phone_input:phone,email_input:booking.elements.email.value.trim(),language_input:document.documentElement.lang,
-   choice:choice.dataset.choice,period:period.dataset.period,accepted:booking.elements.accept.checked}
-  const msg=[booking.dataset.greeting,choice.textContent,period.textContent,booking.dataset.phone+' '+phone].join('\n')
-  const destination='https://wa.me/212711264151?text='+encodeURIComponent(msg)
-  const link=result.querySelector('a')
-  link.href=destination
-  go.disabled=back.disabled=true
-  go.setAttribute('aria-busy','true')
-  let saved=false
-  try{
-   const res=await fetch('https://qjmctfhtnllgreuarxfh.supabase.co/rest/v1/rpc/balance_therapy_visit',{
-    method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_0bL5t736sQGm9-E_Wov8Qw_9JNXrOTP'},body:JSON.stringify(data),signal:AbortSignal.timeout(10000)
-   })
-   saved=res.ok
-  }catch{}
-  result.querySelector('p').textContent=saved?booking.dataset.saved:booking.dataset.notSaved
-  go.disabled=back.disabled=false
-  go.removeAttribute('aria-busy')
-  step(3)
-  if(saved){booking.reset();back.style.visibility='hidden';location.assign(destination)}
- }
-}
-
 // Start the portrait intro again on a restored homepage.
 addEventListener('pageshow',event=>{
  if(event.persisted && document.body.classList.contains('landing')){

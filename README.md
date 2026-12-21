@@ -23,13 +23,13 @@ Open http://localhost:3000. Rebuild after editing. Production on Vercel uses the
 
 ## Manage requests
 
-The three-step questionnaire saves the treatment, time preference, phone, optional email and consent. WhatsApp then opens a draft addressed to the studio. The visitor must send it. The separate callback form accepts either email or phone. Neither automatically reserves a slot.
+The three-step questionnaire saves the treatment, preferred date, time preference, phone, optional email and consent. WhatsApp then opens a draft addressed to the studio. The visitor must send it. The separate callback form accepts either email or phone. Neither automatically reserves a slot.
 
 Open /crm/ for the French staff interface. The demo uses fictional data and no login. It neither reads nor changes live requests. Verified staff can search, filter, set reminders, track appointments and open a localized reply in WhatsApp. The sender must confirm each message. There is no Make scenario or automatic WhatsApp sender.
 
 To grant access, first verify the staff member’s email and create their Supabase Auth account using the project’s normal email verification flow. As the project administrator, add the verified Auth user UUID to balance_therapy.staff through the Table Editor. Remove the row to revoke access. Never share project administration access with staff just to give them CRM access.
 
-The two migrations in db/ have already been applied in order, signup.sql then crm.sql. Anonymous requests can only submit via the booking and contact functions. The CRM function checks the signed-in user against the private staff list on each call. No staff were added at launch. Keep keys with elevated permissions out of Git. Do not record medical details. Remove resolved requests according to the studio’s retention policy.
+The migrations in db/ have already been applied in order, signup.sql, crm.sql and appointment.sql. Anonymous requests can only submit via the booking and contact functions. The CRM function checks the signed-in user against the private staff list on each call. No staff were added at launch. Keep keys with elevated permissions out of Git. Do not record medical details. Remove resolved requests according to the studio’s retention policy.
 
 ## Check a release
 
