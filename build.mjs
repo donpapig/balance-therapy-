@@ -21,8 +21,10 @@ const services=['massage','hijama','lift','heat','abdominal']
 const posts=[['lift','Dfu6UKlm0Y_',5,1],['cups','Dg8NdEpnAIS',1,6],['treatments','Dgx27qtFGo_',3,1],['chin','DhJFmlSjiwF',0,4],['hijama','Dgx2tp2FDO5',4,1],['location','Dgx3gRIFEhb',2,1]]
 mkdirSync('dist',{recursive:true})
 cpSync('assets','dist/assets',{recursive:true})
-for(const f of ['style.css','pages.css','app.js','crm.js','crm.css'])cpSync(f,'dist/'+f)
+for(const f of ['style.css','pages.css','crm.css'])cpSync(f,'dist/'+f)
 
+cpSync('client/website.js','dist/app.js')
+cpSync('client/crm.js','dist/crm.js')
 import {pageCopy} from './pages.mjs'
 const pages=['home','about','treatments','gallery','faq','contact']
 const route=(l,p)=>path(l)+(p==='home'?'':p+'/')

@@ -1,1 +1,1 @@
-{"name":"balance-therapy-marrakech","private":true,"type":"module","scripts":{"build":"node build.mjs","start":"node server.mjs"}}
+{"name":"balance-therapy-marrakech","private":true,"type":"module","scripts":{"build":"node build.mjs","start":"node scripts/local-preview.mjs"}}
