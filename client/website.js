@@ -40,15 +40,15 @@ for(const d of [menu,box]){
 }
 let current,frame
 function show(delta){
-  const {id,count,code}=current.dataset
+  const {id,count,code,video,poster}=current.dataset
   frame=(frame+delta+Number(count))%Number(count)
-  const video=id==='5'
   const media=document.createElement(video?'video':'img')
   if(video){
     media.controls=true
     media.playsInline=true
-    media.poster='/assets/5-0.webp'
-    media.src='/assets/lifting.mp4'
+    media.poster=poster
+    media.src=video
+    media.setAttribute('aria-label',current.getAttribute('aria-label'))
   }else{
     media.src=`/assets/${id}-${frame}.webp`
     media.alt=current.querySelector('img').alt
@@ -60,7 +60,7 @@ function show(delta){
   if(video)media.play().catch(()=>{})
 }
 document.querySelectorAll('.post,.watch').forEach(post=>post.onclick=()=>{
-  $('.feature video')?.pause();current=post;frame=0;box.showModal();show(0);schedule()
+  current=post;frame=0;box.showModal();show(0);schedule()
 })
 box.addEventListener('close',()=>{view.querySelector('video')?.pause();view.replaceChildren()})
 $('#lightbox .prev').onclick=()=>show(-1)

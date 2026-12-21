@@ -31,7 +31,7 @@ const labels={
  saved:['Demande enregistrée. Envoyez le message dans WhatsApp pour convenir de l’heure.','تم حفظ طلبكم. أرسلوا الرسالة عبر واتساب للاتفاق على الموعد.','Request saved. Send the message on WhatsApp to arrange a time.','Solicitud guardada. Envía el mensaje por WhatsApp para concretar la hora.'],
  notSaved:['Enregistrement impossible. Envoyez directement votre demande sur WhatsApp.','تعذر حفظ الطلب. أرسلوه مباشرة عبر واتساب.','Unable to save. Send your request directly on WhatsApp.','No se pudo guardar. Envía la solicitud directamente por WhatsApp.'],
 }
-export function booking({t,l,services,arrow,wa,tel}){
+export function booking({t,l,services,arrow,wa,tel,watch}){
  const c={...t,...Object.fromEntries(Object.entries(labels).map(([name,values])=>[name,values[['fr','ar','en','es'].indexOf(l)]]))}
  const drawings={
  massage:'M5 31h25c11 0 10 9 1 9H14c-10 0-12-9-2-9m-1-5c-6 0-6-8 1-9l16-2c8-1 10 7 2 9zM23 11C21 5 28 3 39 4c-1 8-7 11-16 7Zm0 0 10-4',
@@ -50,7 +50,7 @@ export function booking({t,l,services,arrow,wa,tel}){
  return `<form id="booking" method="post" data-invalid="${c.invalidPhone}" data-saved="${c.saved}" data-not-saved="${c.notSaved}" data-greeting="${t.request}" data-phone="${t.phone}">
  <div class="journey">${[c.treatment,c.when,c.details].map((name,i)=>`<button type="button" data-step="${i}"><b>${i+1}</b>${name}</button>`).join('')}</div>
  <fieldset><legend tabindex="-1">${c.choice}</legend><p class="sub">${c.help}</p>
- <div class="choices">${[...services,'advice'].map(k=>option('choice',k,k==='advice'?c.guide:t[k],k==='advice'?c.unsure:['hijama','heat'].includes(k)?c.all:c.women)).join('')}</div></fieldset>
+ <div class="choices">${[...services,'advice'].map(k=>`<div class="treatment-pick">${option('choice',k,k==='advice'?c.guide:t[k],k==='advice'?c.unsure:['hijama','heat'].includes(k)?c.all:c.women)}${watch(k,'clip')}</div>`).join('')}</div></fieldset>
  <fieldset hidden><legend tabindex="-1">${c.time}</legend><p class="sub">${c.confirm}</p>
  <div class="dateline"><strong>${c.date}</strong><button class="reset-date" type="button">${c.noDate}</button></div>
  <div class="dates"></div>

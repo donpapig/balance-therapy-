@@ -1,5 +1,5 @@
 .reservation{display:grid;grid-template-columns:37% 1fr;max-width:1250px;margin:clamp(28px,4vw,65px) auto;width:92%;background:#fffdf8;border-radius:24px;overflow:hidden;box-shadow:0 18px 72px #5932160d}
-.reservation aside{position:relative;background:linear-gradient(0deg,#261309ee 0%,#3a1c0d77 36%,transparent 66%),url(/assets/studio-smile.webp) center 43%/cover;min-height:550px;color:var(--ivory)}
+.reservation aside{position:relative;background:linear-gradient(0deg,#261309ee 0%,#3a1c0d77 36%,transparent 66%),url(/assets/moon.webp) right 20%/cover;min-height:550px;color:var(--ivory)}
 .reservation aside div{position:absolute;inset:auto 0 0;text-align:center;padding:24px 0 15%;background:linear-gradient(transparent,#34190985 27%,#341909aa);backdrop-filter:blur(7px);mask-image:linear-gradient(transparent,#000 24%)}
 .reservation aside .mark{margin:45px auto 12px;width:65px}
 .reservation aside span{font:clamp(35px,3.6vw,56px) var(--serif);letter-spacing:-.05em}
@@ -85,3 +85,11 @@
  .custom-date{margin-block:10px}
  #booking .custom-date input{width:54%}
 }
+
+.treatment-pick{display:flex;flex-direction:column;position:relative}
+.treatment-pick .pick{width:100%;flex:1}
+.treatment-pick:has(.clip) .pick{padding-bottom:48px}
+.treatment-pick .clip{position:absolute;justify-self:stretch;width:100%;bottom:2px;inset-inline:0;justify-content:center;height:44px;font-size:12px;gap:6px}
+.treatment-pick .round{height:21px;width:21px}
+.treatment-pick .round svg{width:12px}
+@media(max-width:540px){.treatment-pick .clip bdi{display:none}.treatment-pick .clip{font-size:11px}}
