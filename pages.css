@@ -32,9 +32,9 @@
 .page-nav a[aria-current],.end-nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .bio,.feature,.questions{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw}
 .inner .block{padding-block:6vw}
-.bio .arch{position:relative}
-.bio .arch img{object-position:center 62%;transform:scale(1.32)}
-.bio .arch .watch{position:absolute;bottom:5%;left:7%;color:white;text-shadow:0 1px 6px #000}
+.bio .arch{position:relative;aspect-ratio:3/4;border-radius:10px}
+.bio .arch img{object-position:center 33%}
+.bio .arch .watch{position:absolute;top:4%;left:5%;background:#30190ac9;padding:4px 12px 4px 4px;border-radius:40px;color:white;text-shadow:0 1px 6px #000}
 .bio h3{font-size:clamp(32px,3vw,56px);margin-top:36px}
 .questions{align-items:start;grid-template-columns:4fr 6fr}
 .questions .list summary{font:500 clamp(17px,1.3vw,21px)/1.6 DM,Arabic,sans-serif;letter-spacing:0;padding:23px 0}
