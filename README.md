@@ -23,7 +23,7 @@ Open http://localhost:3000. Rebuild after editing. Production on Vercel uses the
 
 ## Manage requests
 
-The three-step questionnaire saves the treatment, preferred date, time preference, phone, optional email and consent. WhatsApp then opens a draft addressed to the studio. The visitor must send it. The separate callback form accepts either email or phone. Neither automatically reserves a slot.
+The single-page appointment form previews the WhatsApp message and saves the treatment, preferred date, time preference, phone, optional email and consent. WhatsApp then opens a draft addressed to the studio. The visitor must send it. The separate callback form accepts either email or phone. Neither automatically reserves a slot.
 
 Open /crm/ for the French staff interface. The demo uses fictional data and no login. It neither reads nor changes live requests. Verified staff can search, filter, set reminders, track appointments and open a localized reply in WhatsApp. The sender must confirm each message. There is no Make scenario or automatic WhatsApp sender.
 

@@ -117,10 +117,10 @@ button:disabled{opacity:.6}
 .booking-column,.contact>*{min-width:0}
 .intro-mark{display:none}
 @media(prefers-reduced-motion:no-preference){
- .welcome .intro-mark{position:absolute;inset:0;pointer-events:none;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:linear-gradient(115deg,#29160ee6,#46251999);animation:unveil 1.65s both}
+ .welcome .intro-mark{position:fixed;inset:0;pointer-events:none;z-index:100;color:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:linear-gradient(0deg,#321b10 0%,#321b10 26%,transparent 53%),linear-gradient(115deg,#29160ec9,#46251980),url(/assets/moon.webp) right 26%/cover #3a2013;animation:unveil 1.45s both}
  .welcome .intro-mark span{font:clamp(42px,6vw,100px)/1 Cormorant;letter-spacing:-.05em;animation:appear .7s ease-out both}
  .welcome .intro-mark .mark{width:104px;animation:appear .55s ease-out both}
- .welcome .center,.welcome .controls,.welcome header{animation:appear .8s .84s both}
+ .landing.welcome .center,.landing.welcome .controls,.landing.welcome header{animation:appear .8s .84s both}
  @keyframes unveil{0%,48%{opacity:1}100%{opacity:0;visibility:hidden}}
  @keyframes appear{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 }
@@ -200,3 +200,7 @@ label input:focus-visible{outline-offset:1px}
 .examples small{color:#804227}
 .examples blockquote{margin:18px 0 0;font:clamp(24px,2.1vw,36px)/1.24 var(--serif)}
 @media(max-width:700px){.examples>div:last-child{grid-template-columns:1fr}}
+html:has(body.welcome) {scroll-behavior:auto}
+@media(max-aspect-ratio:3/4) and (prefers-reduced-motion:no-preference){
+ .welcome .intro-mark{background-position:center,center,right 40%;padding-top:14svh}
+}

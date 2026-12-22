@@ -1,97 +1,80 @@
 (() => {
  const booking=document.getElementById('booking')
- if(!booking)return
  const find=s=>booking.querySelector(s)
- const steps=[...booking.querySelectorAll('fieldset')]
- const trail=[...booking.querySelectorAll('[data-step]')]
- const back=find('.back'), forward=find('.forward'), result=find('.result')
- const go=find('[type=submit]'), number=booking.elements.number, day=booking.elements.day
- const language=document.documentElement.lang
- const dateLabel=opts=>new Intl.DateTimeFormat(language,{...opts,timeZone:'UTC'})
- const asDate=value=>new Date(value+'T12:00:00Z')
- const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Casablanca'}).format(new Date())
- day.min=today
- const formatDay=()=>day.value?dateLabel({dateStyle:'long'}).format(asDate(day.value)):find('.reset-date').textContent
- let stage=0, choice, period
- const options=[...booking.querySelectorAll('[data-choice]')]
- const times=[...booking.querySelectorAll('[data-period]')]
- const days=[]
- for(let i=1;i<=6;i++){
-   const d=asDate(today)
-   d.setUTCDate(d.getUTCDate()+i)
-   const button=document.createElement('button')
-   button.type='button'
-   button.dataset.day=d.toISOString().slice(0,10)
-   button.textContent=dateLabel({weekday:'short'}).format(d)
-   const num=document.createElement('b')
-   num.textContent=dateLabel({day:'numeric'}).format(d)
-   const month=document.createElement('span')
-   month.textContent=dateLabel({month:'short'}).format(d)
-   button.append(num,month)
-   button.onclick=()=>{day.value=button.dataset.day;update()}
-   days.push(button)
-   find('.dates').append(button)
+ const {service,period,day,number,email,accept}=booking.elements
+ const go=find('[type=submit]'), result=find('.result'), body=find('.request-body')
+ const lang=document.documentElement.lang
+ const zone='Africa/Casablanca'
+ const calendar=new Intl.DateTimeFormat('sv-SE',{timeZone:zone})
+ const hours=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',hourCycle:'h23'})
+ const dateLabel=new Intl.DateTimeFormat(lang+'-MA',{dateStyle:'full',timeZone:'UTC',calendar:'gregory'})
+ function message(phone){
+  const date=day.value?dateLabel.format(new Date(day.value+'T12:00:00Z')):''
+  const treatment=service.selectedOptions[0].text
+  const advice=service.value==='advice'
+  const i=period.selectedIndex
+  const lines={
+   fr:['Bonjour à l’équipe Balance Therapy,',
+    advice?'Je souhaiterais bénéficier de vos conseils pour choisir un soin adapté avant de prendre rendez-vous.':`Je souhaiterais réserver une séance de ${treatment.toLowerCase()} dans votre studio à Guéliz.`,
+    (date?'Je suis disponible le '+date:'Je suis flexible sur la date')+['.',', de préférence le matin.',', de préférence l’après-midi.',', de préférence en soirée.'][i],
+    'Merci de me proposer un créneau et de me préciser le tarif de la séance.','Mon numéro de contact'],
+   en:['Hello Balance Therapy,',
+    advice?'I’d appreciate your advice on which treatment to choose before booking.':`I’d like to book a session at your Guéliz studio for ${treatment.toLowerCase()}.`,
+    (date?'I’m available on '+date:'My dates are flexible')+['.',', preferably in the morning.',', preferably in the afternoon.',', preferably in the evening.'][i],
+    'Please let me know a suitable appointment time and the price of the session. Thank you.','Contact number'],
+   es:['Hola, equipo de Balance Therapy,',
+    advice?'Me gustaría recibir orientación para elegir un tratamiento antes de reservar.':`Me gustaría reservar una sesión de ${treatment.toLowerCase()} en su centro de Guéliz.`,
+    (date?'Tengo disponibilidad el '+date:'Tengo flexibilidad de fechas')+['.',', preferiblemente por la mañana.',', preferiblemente por la tarde.',', preferiblemente a última hora de la tarde.'][i],
+    'Les agradecería que me indicaran un horario disponible y el precio de la sesión. Muchas gracias.','Teléfono de contacto'],
+   ar:['السلام عليكم فريق بالانس ثيرابي،',
+    advice?'أرغب في استشارتكم لاختيار الجلسة المناسبة قبل الحجز.':`أرغب في حجز جلسة في مركزكم بكليز لخدمة «${treatment}».`,
+    (date?'يناسبني يوم '+date:'يمكنني اختيار اليوم حسب المواعيد المتاحة')+['.','، وأفضّل الفترة الصباحية.','، وأفضّل فترة ما بعد الظهر.','، وأفضّل الفترة المسائية.'][i],
+    'يرجى اقتراح موعد مناسب وإخباري بسعر الجلسة. شكراً لكم.','رقم التواصل']
+  }[lang]
+  return [lines[0],lines[1]+' '+lines[2],lines[3],phone?lines[4]+(lang==='ar'?'\n':' · ')+phone:''].filter(Boolean).join('\n\n')
  }
- function update(){
-   for(const btn of [...options,...times,...days]){
-     const pressed=btn.dataset.day?btn.dataset.day===day.value:btn===choice||btn===period
-     btn.setAttribute('aria-pressed',String(pressed))
-   }
-   find('.reset-date').setAttribute('aria-pressed',String(!day.value))
-   if(day.value===today){
-     const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',hour:'2-digit',hourCycle:'h23'}).format(new Date()))
-     times.forEach((btn,i)=>{btn.disabled=hour>=[12,17,20,20][i]})
-   }else times.forEach(btn=>btn.disabled=false)
-   if(period?.disabled){period.setAttribute('aria-pressed','false');period=null}
-   forward.disabled=stage===0?!choice:!period||!day.validity.valid
- }
- function step(n,focus=true){
-   stage=n
-   trail.forEach((btn,i)=>{
-     btn.disabled=i>=n||n===3
-     btn.setAttribute('aria-current',i===Math.min(n,2)?'step':'false')
-     btn.querySelector('b').textContent=i<n?'✓':i+1
-   })
-   steps.forEach((f,i)=>{f.hidden=i!==n;f.disabled=f.hidden})
-   back.hidden=n===0||n===3
-   forward.hidden=n>=2
-   result.hidden=n!==3
-   find('.journey').hidden=n===3
-   if(n===2)find('.recap').textContent=[choice.dataset.label,formatDay(),period.dataset.label].join('  ·  ')
-   update()
-   if(focus){
-     if(n<3)steps[n].querySelector('legend').focus({preventScroll:true})
-     const top=booking.getBoundingClientRect().top
-     if(top<0||top>100||booking.getBoundingClientRect().bottom>innerHeight)booking.scrollIntoView({block:'start',behavior:'instant'})
-   }
- }
- options.forEach(btn=>btn.onclick=()=>{choice=btn;update()})
- times.forEach(btn=>btn.onclick=()=>{period=btn;update()})
- trail.forEach((btn,i)=>btn.onclick=()=>step(i))
- day.oninput=update
- find('.reset-date').onclick=()=>{day.value='';update()}
- back.onclick=()=>step(stage-1)
- forward.onclick=()=>{if(stage===1&&!day.reportValidity())return;step(stage+1)}
- choice=options.find(btn=>btn.dataset.choice===new URLSearchParams(location.search).get('service'))
- step(choice?1:0,false)
- number.oninput=()=>number.setCustomValidity('')
- booking.onsubmit=async e=>{
-  e.preventDefault()
-  if(stage!==2||go.disabled||booking.elements.company.value)return
+ function normalize(){
   let phone=number.value.replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace(/[\s().-]/g,'').replace(/^00/,'+')
   if(/^[5-7]\d{8}$/.test(phone))phone='+212'+phone
   if(/^0[5-7]\d{8}$/.test(phone))phone='+212'+phone.slice(1)
   if(/^212[5-7]\d{8}$/.test(phone))phone='+'+phone
-  if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-   number.setCustomValidity(booking.dataset.invalid);number.reportValidity();return
-  }
-  const data={day_input:day.value||null,phone_input:phone,email_input:booking.elements.email.value.trim(),language_input:document.documentElement.lang,
-   choice:choice.dataset.choice,period:period.dataset.period,accepted:booking.elements.accept.checked}
-  const msg=[booking.dataset.greeting,choice.dataset.label,formatDay(),period.dataset.label,booking.dataset.phone+' '+phone].join('\n')
-  const destination='https://wa.me/212711264151?text='+encodeURIComponent(msg)
-  const link=result.querySelector('a')
-  link.href=destination
-  go.disabled=back.disabled=true
+  return (/^\+212/.test(phone)?/^\+212[5-7]\d{8}$/:/^\+[1-9]\d{7,14}$/).test(phone)?phone:''
+ }
+ function update(){
+  const now=new Date()
+  day.min=calendar.format(now)
+  const hour=day.value===day.min?Number(hours.format(now)):-1
+  Array.from(period.options).forEach((opt,i)=>{opt.disabled=hour>=[24,12,17,20][i]})
+  if(period.selectedOptions[0].disabled)period.value='flexible'
+  find('.clear-day').hidden=!day.value
+  const selected=service.value
+  find('.selection').hidden=!selected||selected==='advice'
+  find('.selection span').textContent=['hijama','heat'].includes(selected)?booking.dataset.all:booking.dataset.women
+  booking.querySelectorAll('.watch').forEach(btn=>btn.hidden=btn.dataset.treatment!==selected)
+  find('.draft').hidden=!selected
+  find('.draft p').textContent=selected?message(normalize()):''
+ }
+ const key=new URLSearchParams(location.search).get('service')
+ if(Array.from(service.options).some(opt=>opt.value===key))service.value=key
+ booking.oninput=()=>{number.setCustomValidity('');update()}
+ booking.onchange=update
+ find('.clear-day').onclick=()=>{day.value='';update();day.focus()}
+ find('.edit').onclick=()=>{result.hidden=true;body.hidden=false;service.focus()}
+ window.addEventListener('pageshow',update)
+ update()
+ booking.onsubmit=async e=>{
+  e.preventDefault()
+  if(body.hidden||go.disabled||booking.elements.company.value)return
+  const requested=period.value
+  update()
+  if(requested!==period.value){period.focus();return}
+  const phone=normalize()
+  number.setCustomValidity(phone?'':booking.dataset.invalid)
+  if(!booking.reportValidity())return
+  const data={day_input:day.value||null,phone_input:phone,email_input:email.value.trim(),language_input:lang,choice:service.value,period:period.value,accepted:accept.checked}
+  const destination='https://wa.me/212711264151?text='+encodeURIComponent(message(phone))
+  result.querySelector('a').href=destination
+  go.disabled=true
   const previousLabel=go.innerHTML
   go.textContent=go.dataset.saving
   booking.setAttribute('inert','')
@@ -106,9 +89,11 @@
   result.querySelector('p').textContent=saved?booking.dataset.saved:booking.dataset.notSaved
   booking.removeAttribute('inert')
   go.innerHTML=previousLabel
-  go.disabled=back.disabled=false
+  go.disabled=false
   go.removeAttribute('aria-busy')
-  step(3)
-  if(saved){booking.reset();location.assign(destination)}
+  result.hidden=false
+  body.hidden=true
+  result.querySelector('p').focus()
+  if(saved)location.assign(destination)
  }
 })()

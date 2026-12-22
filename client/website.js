@@ -103,11 +103,27 @@ if(form)form.onsubmit=async e=>{
 }
 
 
-// Start the portrait intro again on a restored homepage.
-addEventListener('pageshow',event=>{
- if(event.persisted && document.body.classList.contains('landing')){
-   document.body.classList.remove('welcome')
-   void document.body.offsetWidth
-   document.body.classList.add('welcome')
- }
+const intro=$('.intro-mark')
+function replayBrand(){
+ if(!intro||motion.matches)return
+ document.body.classList.remove('welcome')
+ void intro.offsetWidth
+ document.body.classList.add('welcome')
+}
+addEventListener('pageshow',event=>{if(event.persisted)replayBrand()})
+addEventListener('hashchange',replayBrand)
+document.addEventListener('click',event=>{
+ const anchor=event.target.closest('a[href]')
+ if(anchor?.hash && anchor.href===location.href)replayBrand()
 })
+// On scroll, reveal the section itself without covering the reader's screen.
+if('IntersectionObserver' in window && !motion.matches){
+ const sections=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   const title=entry.target.querySelector('h2,h1')
+   if(title)title.animate([{opacity:.4,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'ease-out'})
+  }
+ },{rootMargin:'0px 0px -12% 0px'})
+ document.querySelectorAll('main>section:not(.hero)').forEach(el=>sections.observe(el))
+}

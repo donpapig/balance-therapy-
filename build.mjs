@@ -58,7 +58,7 @@ for(const l of langs) for(const page of pages){
   const reel=reels[k]
   if(!reel)return ''
   const title=t.watch+' · '+t[k]
-  return `<button type="button" class="watch ${mode}" aria-label="${title}" aria-haspopup="dialog" data-code="${reel.code}" data-count="1" data-video="/assets/${reel.file}" data-poster="/assets/${reel.cover}"><span class="round">${icon('<path d="M8 5v14l11-7z" fill="currentColor"/>')}</span>${mode==='film'?t[k]:t.watch}${mode==='standard'?'':`<bdi>${reel.duration}</bdi>`}</button>`
+  return `<button type="button" class="watch ${mode}" aria-label="${title}" aria-haspopup="dialog" data-code="${reel.code}" data-count="1" data-treatment="${k}" data-video="/assets/${reel.file}" data-poster="/assets/${reel.cover}"><span class="round">${icon('<path d="M8 5v14l11-7z" fill="currentColor"/>')}</span>${mode==='film'?t[k]:t.watch}${mode==='standard'?'':`<bdi>${reel.duration}</bdi>`}</button>`
  }
  const head=`<header>
 <div class="leftnav"><button class="menu" aria-haspopup="dialog" aria-controls="navigation"><span></span>${t.menu}</button><a href="${link('treatments')}">${t.treatments}</a>${home?`<a href="#studio">${t.location}</a>`:''}<a href="${link('faq')}">${l==='ar'?t.faq:'FAQ'}</a></div>
@@ -67,7 +67,7 @@ for(const l of langs) for(const page of pages){
 <a class="whatsapp pill" dir="ltr" href="${whatsapp()}" aria-label="WhatsApp">${wa}<span>WhatsApp</span></a></div>
 </header>
 `
- const hero=`<section class="hero" id="home"><div class="intro-mark" aria-hidden="true">${mark}<span dir="ltr">Balance <i>Therapy</i></span></div>
+ const hero=`<section class="hero" id="home">
  <div class="backdrop" aria-hidden="true"><div class="cups"></div><div class="glow"></div><div class="portrait"><div class="still"><img src="/assets/moon.webp" alt="" fetchpriority="high"></div></div></div>
  ${head}
  <div class="center">
@@ -91,9 +91,9 @@ ${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><su
  const gallery=`<section class="gallery block" id="gallery"><div class="eyebrow">${star}${t.photos}</div><div class="row"><h2>Instagram</h2><a class="textlink" href="${instagram}">${ig} @hijama_massage_marrakech ${up}</a></div>
 <div class="grid">${posts.map(([key,code,n,count])=>`<button class="post" data-code="${code}" data-id="${n}" data-count="${count}"><img src="/assets/${n}-0.webp" alt="${t[key]}" loading="lazy">${count>1?'<b>'+icon('<rect x="3" y="6" width="15" height="15" rx="3"/><path d="M7 3h11q3 0 3 3v11"/>')+'</b>':''}</button>`).join('')}</div></section>
 `
- const contact=`<section class="reservation"><aside><div>${mark}<span dir="ltr">Balance <i>Therapy</i></span><small>${t.address}</small></div></aside>${booking({t,l,services,arrow,wa,tel,watch})}</section><section class="contact block" id="contact">
+ const contact=`<section class="reservation"><aside><div>${mark}<span dir="ltr">Balance <i>Therapy</i></span><small>${t.address}</small></div></aside>${booking({t,l,services,wa,tel,watch})}</section><section class="contact block" id="contact">
 <div class="place"><div class="eyebrow">${star}${t.location}</div><h2>${t.city}</h2><p>${t.address}<br>${tel}</p><p>${t.hours} &nbsp; <bdi>09:00 – 20:30</bdi><br>${t.thursday} &nbsp; <bdi>09:00 – 20:00</bdi></p><a href="${map}" class="textlink">${t.map} ${up}</a>${cta}</div>
-<div class="booking-column"><details class="callback" open><summary>${t.info} &nbsp; +</summary>
+<div class="booking-column"><details class="callback"><summary>${t.info} &nbsp; +</summary>
 <form id="callback" method="post" data-ok="${t.ok}" data-fail="${t.fail}" data-invalid="${t.invalid}">
 <h3>${t.info}</h3><p>${t.ask}</p>
 <label>${t.email}<input name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" placeholder="name@example.com"></label>
@@ -131,7 +131,7 @@ ${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><su
  <dl><dt>${t.hours}</dt><dd dir="ltr">09:00 – 20:30</dd><dt>${t.thursday}</dt><dd dir="ltr">09:00 – 20:00</dd></dl>
  <a class="pill" href="https://www.google.com/maps/dir/?api=1&amp;destination=31.6335906%2C-8.0098431">${routeLabel} ${up}</a></div>
  <div class="map-frame"><iframe title="${t.location} · Balance Therapy Marrakech" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.openstreetmap.org/export/embed.html?bbox=-8.015%2C31.6306%2C-8.0047%2C31.6366&amp;layer=mapnik&amp;marker=31.6335906%2C-8.0098431"></iframe><a class="textlink" href="${map}">${t.map} ${up}</a></div></section>`
- const body=({home:hero+about+portfolio+overview+review+faq+studio,about,treatments,gallery:feature+gallery,faq,contact:contact.replace('<h2>','<h1>').replace('</h2>','</h1>')})[page]
+ const body=({home:hero+about+portfolio+overview+review+faq+studio,about,treatments,gallery:feature+gallery,faq,contact})[page]
  const banner=`<section class="visit"><div class="eyebrow">${t.city}</div><h2>${t.address}</h2>${callout('contact',t.contact)}</section>`
  const html=`<!doctype html>
 <html lang="${l}" dir="${l==='ar'?'rtl':'ltr'}">
@@ -145,7 +145,8 @@ ${variants.map(v=>`<link rel="alternate" hreflang="${v.lang}" href="${v.url}">`)
 <link rel="preload" href="/assets/italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pages.css">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>${page==="contact"?'<link rel="stylesheet" href="/booking.css"><script defer src="/booking.js"></script>':""}<script defer src="/app.js"></script>${home?'<script defer src="/motion.js"></script>':''}</head>
-<body id="top" class="${home?'landing welcome':'inner'}">
+<body id="top" class="${home?'landing':'inner'} welcome">
+<div class="intro-mark" aria-hidden="true">${mark}<span dir="ltr">Balance <i>Therapy</i></span></div>
 ${!home?inside:''}
 <main>${body}${!home&&page!=='contact'?banner:''}</main>
 <nav class="end-nav">${nav}</nav>
