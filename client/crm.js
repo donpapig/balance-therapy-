@@ -2,7 +2,7 @@ const $=q=>document.querySelector(q)
 const base='https://qjmctfhtnllgreuarxfh.supabase.co'
 const apikey='sb_publishable_0bL5t736sQGm9-E_Wov8Qw_9JNXrOTP'
 const stages={new:'Nouvelles',contacted:'Contactées',booked:'Réservées',closed:'Clôturées'}
-const services={massage:'Massage bien-être',hijama:'Hijama',lift:'Lifting colombien',heat:'Chaleur thérapeutique',abdominal:'Massage abdominal',advice:'Conseil'}
+const services={massage:'Massage bien-être',madero:'Madérothérapie',lymphatic:'Massage lymphatique',therapeutic:'Massage thérapeutique',hijama:'Hijama',lift:'Lifting colombien',heat:'Chaleur thérapeutique',abdominal:'Massage abdominal',advice:'Conseil'}
 const times={morning:'Matin',afternoon:'Après-midi',evening:'Soir',flexible:'Horaire libre'}
 const replies={fr:'Bonjour, Balance Therapy Marrakech a bien reçu votre demande. Quel jour vous conviendrait pour votre séance ?',en:'Hello from Balance Therapy Marrakech. We received your request. Which day would work best for your session?',ar:'مرحباً من بالانس ثيرابي مراكش، توصلنا بطلبكم. ما اليوم المناسب لكم للجلسة؟',es:'Hola, somos Balance Therapy Marrakech. Hemos recibido tu solicitud. ¿Qué día te vendría bien para la sesión?'}
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Casablanca'}).format(new Date())

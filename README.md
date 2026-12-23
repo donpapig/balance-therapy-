@@ -29,8 +29,19 @@ Open /crm/ for the French staff interface. The demo uses fictional data and no l
 
 To grant access, first verify the staff member’s email and create their Supabase Auth account using the project’s normal email verification flow. As the project administrator, add the verified Auth user UUID to balance_therapy.staff through the Table Editor. Remove the row to revoke access. Never share project administration access with staff just to give them CRM access.
 
-The migrations in db/ have already been applied in order, signup.sql, crm.sql and appointment.sql. Anonymous requests can only submit via the booking and contact functions. The CRM function checks the signed-in user against the private staff list on each call. No staff were added at launch. Keep keys with elevated permissions out of Git. Do not record medical details. Remove resolved requests according to the studio’s retention policy.
+The migrations in db/ have already been applied in order, signup.sql, crm.sql appointment.sql and massage_options.sql. Anonymous requests can only submit via the booking and contact functions. The CRM function checks the signed-in user against the private staff list on each call. No staff were added at launch. Keep keys with elevated permissions out of Git. Do not record medical details. Remove resolved requests according to the studio’s retention policy.
 
 ## Check a release
 
 Check the mobile menu, Arabic layout, language links, pause control, gallery video, service details, contact consent and WhatsApp destination. Verify the production sitemap and canonical URLs before submitting /sitemap.xml to Google Search Console.
+
+## Treatment photography
+
+Illustrative photos from [Pexels](https://www.pexels.com/license/). The lifting cover and abdominal treatment artwork use the existing studio assets.
+
+- [massage](https://www.pexels.com/photo/6628649/)
+- [madero](https://www.pexels.com/photo/10893346/)
+- [lymphatic](https://www.pexels.com/photo/5888064/)
+- [therapeutic](https://www.pexels.com/photo/29821658/)
+- [hijama](https://www.pexels.com/photo/8312830/)
+- [warm-towels](https://www.pexels.com/photo/6188050/)

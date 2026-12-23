@@ -1,5 +1,5 @@
 const labels={
- women:['Femmes','للنساء','Women','Mujeres'],all:['Femmes et hommes','للنساء والرجال','Women and men','Mujeres y hombres'],
+ women:["Réservé aux femmes", "للنساء فقط", "Women only", "Solo para mujeres"],all:['Femmes et hommes','للنساء والرجال','Women and men','Mujeres y hombres'],
  date:['Jour souhaité','اليوم المفضل','Preferred day','Día preferido'],
  later:['Horaire souhaité','الوقت المفضل','Preferred time','Hora preferida'],
  sending:['Enregistrement…','جارٍ الحفظ…','Saving…','Guardando…'],

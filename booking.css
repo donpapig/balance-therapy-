@@ -42,3 +42,6 @@
  #booking .pill{font-size:14px;padding-inline:8px}
  .selection bdi{display:none}
 }
+.selection {flex-wrap:wrap}
+.selection span {font-weight:500}
+#booking select {text-overflow:ellipsis}

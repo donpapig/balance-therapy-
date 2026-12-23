@@ -17,13 +17,17 @@ const wa=icon('<path d="M3.5 17a10 10 0 1 1 3.7 3.7L2 22z"/><path fill="currentC
 const cross=icon('<path d="M5 5l14 14M19 5 5 19"/>')
 const star=icon('<path d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0" fill="currentColor" stroke="none"/>')
 const ig=icon('<rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".6"/>')
-const services=['massage','hijama','lift','heat','abdominal']
+const servicePhotos={
+ massage:'massage.jpg',madero:'madero.jpg',lymphatic:'lymphatic.jpg',therapeutic:'therapeutic.jpg',
+ abdominal:'ta.webp',hijama:'hijama.jpg',lift:'5-0.webp',heat:'warm-towels.jpg'
+}
+const services=Object.keys(servicePhotos)
 const reels={
  hijama:{code:'DfSlqThDTRd',file:'hijama.mp4',cover:'moon.webp',duration:'0:54'},
- lift:{code:'Dfu6UKlm0Y_',file:'lifting.mp4',cover:'5-0.webp',duration:'0:44'},
+ lift:{code:'Dfu6UKlm0Y_',file:'lifting.mp4',cover:servicePhotos.lift,duration:'0:44'},
  abdominal:{code:'DfK3Py_FLnm',file:'abdominal.mp4',cover:'red-dress.jpg',duration:'1:05'}
 }
-const posts=[['cups','Dg8NdEpnAIS',1,6],['treatments','Dgx27qtFGo_',3,1],['chin','DhJFmlSjiwF',0,4],['hijama','Dgx2tp2FDO5',4,1],['location','Dgx3gRIFEhb',2,1]]
+const posts=[['cups','Dg8NdEpnAIS',1,6],['lift'],['treatments','Dgx27qtFGo_',3,1],['chin','DhJFmlSjiwF',0,4],['hijama','Dgx2tp2FDO5',4,1],['location','Dgx3gRIFEhb',2,1]]
 mkdirSync('dist',{recursive:true})
 cpSync('assets','dist/assets',{recursive:true})
 for(const f of ['style.css','pages.css','crm.css'])cpSync(f,'dist/'+f)
@@ -58,7 +62,7 @@ for(const l of langs) for(const page of pages){
   const reel=reels[k]
   if(!reel)return ''
   const title=t.watch+' · '+t[k]
-  return `<button type="button" class="watch ${mode}" aria-label="${title}" aria-haspopup="dialog" data-code="${reel.code}" data-count="1" data-treatment="${k}" data-video="/assets/${reel.file}" data-poster="/assets/${reel.cover}"><span class="round">${icon('<path d="M8 5v14l11-7z" fill="currentColor"/>')}</span>${mode==='film'?t[k]:t.watch}${mode==='standard'?'':`<bdi>${reel.duration}</bdi>`}</button>`
+  return `<button type="button" class="watch ${mode}" aria-label="${title}" aria-haspopup="dialog" data-code="${reel.code}" data-count="1" data-treatment="${k}" data-video="/assets/${reel.file}" data-poster="/assets/${reel.cover}"><span class="round">${icon('<path d="M8 5v14l11-7z" fill="currentColor"/>')}</span>${mode==='film'?`<img width="44" height="58" loading="lazy" alt="" src="/assets/${reel.cover}">${t[k]}`:t.watch}${mode==='standard'?'':`<bdi>${reel.duration}</bdi>`}</button>`
  }
  const head=`<header>
 <div class="leftnav"><button class="menu" aria-haspopup="dialog" aria-controls="navigation"><span></span>${t.menu}</button><a href="${link('treatments')}">${t.treatments}</a>${home?`<a href="#studio">${t.location}</a>`:''}<a href="${link('faq')}">${l==='ar'?t.faq:'FAQ'}</a></div>
@@ -81,15 +85,17 @@ ${cta}
  <a href="#intro" class="explore">${t.scroll}${arrow}</a>${watch("hijama")}</div></section>`
  const sectionTitle=`<div class="intro"><div class="eyebrow">${star} Balance Therapy</div><h1>${t[page]}</h1></div>`
  const callout=(target,label)=>`<a class="textlink" href="${link(target)}">${label} ${up}</a>`
- const about=`<section class="bio block" id="intro"><div class="arch"><img loading="lazy" src="/assets/red-dress.jpg" alt="${t.about}">${watch("lift")}</div><div>
+ const about=`<section class="bio block" id="intro"><div class="arch"><img loading="lazy" src="/assets/${reels.lift.cover}" alt="${t.lift}">${watch("lift")}</div><div>
  ${home?`<div class="eyebrow">${star} Balance Therapy</div><h2>${t.about}</h2>`:sectionTitle}
  <p>${t.meet}</p>${home?callout('about',t.first):`<h3>${t.first}</h3><p>${t.before}</p><p>${t.during}</p>${callout('treatments',t.discover)}`}</div></section>`
- const treatments=`<section class="services block" id="treatments"><div class="arch"><img alt="${t.abdominal}" src="/assets/ta.webp"></div>
-<div class="list"><div class="eyebrow">${star}${t.care}</div><h2>${t.treatments}</h2><p>${t.intro}</p>
-${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><summary><small>0${i+1}</small>${t[k]}<span>+</span></summary><p>${t[k+'Text']}</p><div class="actions">${watch(k,"clip")}<a class="textlink" href="${link("contact")}?service=${k}#booking">${t.book}${up}</a></div></details>`).join('')}</div></section>
+ const treatments=`<section class="services block" id="treatments"><div class="arch"><img id="service-preview" alt="${t.massage}" src="/assets/${servicePhotos.massage}"></div>
+<div class="list"><div class="eyebrow">${star}${t.care}</div><h2>${t.treatments}</h2><p>${t.massageNote}</p>
+${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><summary><small>0${i+1}</small>${t[k]}<span>+</span></summary><img class="treatment-photo" loading="lazy" src="/assets/${servicePhotos[k]}" alt="${t[k]}"><p>${['madero','lymphatic','therapeutic'].includes(k)?t.womenOnly+' · ':''}${t[k+'Text']}</p><div class="actions">${watch(k,"clip")}<a class="textlink" href="${link("contact")}?service=${k}#booking">${t.book}${up}</a></div></details>`).join('')}</div></section>
 `.replace('<h2>','<h1>').replace('</h2>','</h1>')
  const gallery=`<section class="gallery block" id="gallery"><div class="eyebrow">${star}${t.photos}</div><div class="row"><h2>Instagram</h2><a class="textlink" href="${instagram}">${ig} @hijama_massage_marrakech ${up}</a></div>
-<div class="grid">${posts.map(([key,code,n,count])=>`<button class="post" data-code="${code}" data-id="${n}" data-count="${count}"><img src="/assets/${n}-0.webp" alt="${t[key]}" loading="lazy">${count>1?'<b>'+icon('<rect x="3" y="6" width="15" height="15" rx="3"/><path d="M7 3h11q3 0 3 3v11"/>')+'</b>':''}</button>`).join('')}</div></section>
+<div class="grid">${posts.map(([key,code,n,count])=>key==='lift'?
+ `<div class="gallery-video"><img loading="lazy" src="/assets/${reels.lift.cover}" alt="${t.lift}">${watch('lift','tile')}</div>`:
+ `<button class="post" data-code="${code}" data-id="${n}" data-count="${count}"><img src="/assets/${n}-0.webp" alt="${t[key]}" loading="lazy">${count>1?'<b>'+icon('<rect x="3" y="6" width="15" height="15" rx="3"/><path d="M7 3h11q3 0 3 3v11"/>')+'</b>':''}</button>`).join('')}</div></section>
 `
  const contact=`<section class="reservation"><aside><div>${mark}<span dir="ltr">Balance <i>Therapy</i></span><small>${t.address}</small></div></aside>${booking({t,l,services,wa,tel,watch})}</section><section class="contact block" id="contact">
 <div class="place"><div class="eyebrow">${star}${t.location}</div><h2>${t.city}</h2><p>${t.address}<br>${tel}</p><p>${t.hours} &nbsp; <bdi>09:00 – 20:30</bdi><br>${t.thursday} &nbsp; <bdi>09:00 – 20:00</bdi></p><a href="${map}" class="textlink">${t.map} ${up}</a>${cta}</div>
@@ -105,8 +111,8 @@ ${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><su
 </section>`
  const faq=`<section class="questions block"><div>${home?`<div class="eyebrow">${star} FAQ</div><h2>${t.faq}</h2>`:sectionTitle}<p>${t.faqDesc}</p>${home?callout('faq',t.more):cta}</div>
  <div class="list">${questions.slice(0,home?3:8).map(({q,a},i)=>`<details name="faq" ${!home&&!i?'open':''}><summary>${q}<span>+</span></summary><p>${a}</p></details>`).join('')}</div></section>`
- const overview=`<section class="overview block"><div class="eyebrow">${star}${t.care}</div><h2>${t.treatments}</h2>
- <div class="service-links">${services.map((k,i)=>`<a href="${link('treatments')}#${k}"><small>0${i+1}</small>${t[k]}${up}</a>`).join('')}</div>${callout('treatments',t.discover)}</section>`
+ const overview=`<section class="overview block"><div class="eyebrow">${star}${t.care}</div><h2>${t.treatments}</h2><p>${t.massageNote}</p>
+ <div class="service-links">${services.map(k=>`<a href="${link('treatments')}#${k}"><img class="service-thumb" loading="lazy" src="/assets/${servicePhotos[k]}" alt=""><span>${t[k]}</span>${up}</a>`).join('')}</div>${callout('treatments',t.discover)}</section>`
  const inside=`<div class="interior">${head}</div><nav class="page-nav">${nav}</nav>`
  const feature=`<section class="feature block"><div>${sectionTitle}<p>${t.galleryDesc}</p><div class="films">${Object.keys(reels).map(k=>watch(k,'film')).join('')}</div></div><div class="cover">${watch('hijama')}<img alt="${t.hijama}" src="/assets/moon.webp"></div></section>`
  const [portfolioTitle,photoLabel,reviewTitle,reviewText,writeReview,listing,routeLabel]={
@@ -119,7 +125,7 @@ ${services.map((k,i)=>`<details id="${k}" name="services" ${i===0?'open':''}><su
  <div class="eyebrow">${star} Balance Therapy</div>
  <div class="row"><h2>${portfolioTitle}</h2>${callout('gallery',t.shortGallery)}</div>
  <div class="reel-grid">${Object.entries(reels).map(([k,r])=>`<article>
- <div class="reel-image"><img loading="lazy" src="/assets/${r.cover}" alt="">${watch(k,'poster')}</div>
+ <div class="reel-image"><img loading="lazy" src="/assets/${r.cover}" alt="${t[k]}">${watch(k,'poster')}</div>
  <a href="${link('treatments')}#${k}">${t[k]}${up}</a></article>`).join('')}</div>
  <div class="albums">${posts.filter(p=>p[3]>1).map(([key,code,n,count])=>`<button class="post album" data-code="${code}" data-id="${n}" data-count="${count}" aria-haspopup="dialog"><img loading="lazy" src="/assets/${n}-0.webp" alt="${t[key]}"><span>${t[key]}<small>${count} ${photoLabel}</small></span>${up}</button>`).join('')}</div>
  </section>`

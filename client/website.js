@@ -16,6 +16,15 @@ if(toggle){
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe($('.hero'))
  schedule()
 }
+const preview=document.querySelector('#service-preview')
+if(preview) document.querySelectorAll('details[name=services]').forEach(item=>{
+ item.addEventListener('toggle',()=>{
+  if(!item.open)return
+  const photo=item.querySelector('.treatment-photo')
+  preview.src=photo.src
+  preview.alt=photo.alt
+ })
+})
 function expandService(){
  const item=document.getElementById(location.hash.slice(1))
  if(item?.matches('details[name=services]')){
